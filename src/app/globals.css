@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f2efea;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4c9ba;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #bfae99;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid #2da394;
+  outline-offset: 2px;
+}
+
+/* Transition defaults */
+button, a {
+  transition: all 0.2s ease;
+}
+
+/* Input base */
+.input-base {
+  @apply w-full px-4 py-3 rounded-xl border border-warm-200 bg-white 
+         focus:outline-none focus:ring-2 focus:ring-teal-400 focus:border-transparent
+         placeholder:text-warm-400 text-warm-900 font-sans text-sm;
+}
+
+/* Card base */
+.card {
+  @apply bg-white rounded-2xl shadow-sm border border-warm-100 p-6;
+}
+
+/* Badge base */
+.badge {
+  @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border;
+}
+
+/* Button variants */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 
+         bg-saffron-500 hover:bg-saffron-600 text-white font-medium 
+         rounded-xl transition-all active:scale-95 shadow-sm;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 
+         bg-teal-500 hover:bg-teal-600 text-white font-medium 
+         rounded-xl transition-all active:scale-95 shadow-sm;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 
+         border border-warm-200 hover:border-warm-300 bg-white hover:bg-warm-50 
+         text-warm-700 font-medium rounded-xl transition-all active:scale-95;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2 
+         hover:bg-warm-100 text-warm-600 hover:text-warm-800 
+         font-medium rounded-xl transition-all;
+}
+
+/* Welfare score gauge */
+.welfare-gauge {
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+/* Animation keyframes */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.5s ease-out forwards;
+}
+
+/* Stagger delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* Loading skeleton */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #e5ded5 25%, #f2efea 50%, #e5ded5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* Portal gradient backgrounds */
+.worker-bg {
+  background: linear-gradient(135deg, #fff8ed 0%, #ffefd4 100%);
+}
+
+.employer-bg {
+  background: linear-gradient(135deg, #effcf9 0%, #d7f5ef 100%);
+}
+
+.admin-bg {
+  background: linear-gradient(135deg, #faf9f7 0%, #f2efea 100%);
+}
+
+.govt-bg {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+}
